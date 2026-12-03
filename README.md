@@ -78,7 +78,8 @@ The summary comment carries the same thing for anything that parses comments:
 
 - **Who posts**: comments come from the automation owner's GitHub account. Own the automation from a shared account if reviews should not look like one person's. The check appears under the Paradev app.
 - **Two pushes close together**: each starts a run; one reviews the latest commit and the other stands down.
-- **A lower bar**: `--pass-score 4` lets reviews with only `P2`s pass the check.
+- **A lower bar**: tell the agent in the prompt to post with `--allow-p2`, and reviews with nothing worse than `P2`s pass the check. `--pass-score 4` is looser: it also passes a single `P1`.
+- **A run that dies**: if a run stops before it can post, the check stays in progress and says so. With the check required, that pull request waits until a new push, or until any agent is asked to review it again 20 minutes or more later.
 - **By hand**: ask any agent to "review this PR with the pr-review skill". It posts the same way. `--dry-run` writes the result to files instead.
 - **Requirements for the script**: `gh` signed in with write access, `git`, Node 18+. The check needs a GitHub App token, which a Paradev cloud workspace has; with a personal access token the comments still post and the check is skipped.
 
