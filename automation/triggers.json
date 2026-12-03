@@ -1,0 +1,22 @@
+[
+  {
+    "config": {
+      "kind": "github",
+      "event": "pull_request.opened",
+      "repositories": { "mode": "list", "ids": ["REPOSITORY_ID"] },
+      "branches": { "mode": "any" },
+      "labels": { "mode": "any" },
+      "actor": { "mode": "any" }
+    }
+  },
+  {
+    "config": {
+      "kind": "github",
+      "event": "pull_request.pushed",
+      "repositories": { "mode": "list", "ids": ["REPOSITORY_ID"] },
+      "branches": { "mode": "any" },
+      "labels": { "mode": "any" },
+      "actor": { "mode": "any" }
+    }
+  }
+]
